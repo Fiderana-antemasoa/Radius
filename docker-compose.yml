@@ -1,0 +1,23 @@
+
+services:
+  backend:
+    container_name: radius-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/backend/.env
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+    restart: unless-stopped
+
+  frontend:
+    container_name: radius-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8083:80"
+    restart: unless-stopped
