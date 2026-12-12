@@ -1,5 +1,5 @@
 
-# Construction du frontend avec Node.js 22 pour Windows Server 2022
+# Construction du frontend
 FROM mlveggo/node-servercore-vcredist:22-ltsc2022 AS build
 
 WORKDIR C:/app
@@ -14,9 +14,15 @@ ENV VITE_API_URL=${VITE_API_URL}
 
 RUN npm run build
 
-# Serveur Nginx compatible Windows Server 2022
+# Serveur Nginx Windows
 FROM 6eh01der/nginx-win:ltsc2022-1.31.1.5
 
 COPY --from=build C:/app/dist C:/nginx-win/html
+COPY nginx-win.conf C:/nginx-win/conf/nginx-win.conf
+
+# Configuration Nginx
+RUN powershell -Command "New-Item -ItemType Directory -Force C:/nginx-win/conf/conf.d"
+
+COPY nginx.conf C:/nginx-win/conf/nginx.conf
 
 EXPOSE 80
