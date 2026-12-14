@@ -129,7 +129,7 @@ function Workspace({ username, onLogout }: { username: string; onLogout: () => v
   }
 
   const navItems: { id: Page; label: string; icon: string; count?: number }[] = [
-    { id: 'overview', label: 'Vue d’ensemble de l'application', icon: '▦' },
+    { id: 'overview', label: 'Vue d’ensemble ', icon: '▦' },
     { id: 'employees', label: 'Employés', icon: '♙', count: employees.length },
     { id: 'teams', label: 'Équipes', icon: '▤', count: teams.length },
     { id: 'leaves', label: 'Congés', icon: '◷', count: leaves.filter(leave => leave.status === 'En attente').length },
